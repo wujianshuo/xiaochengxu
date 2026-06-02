@@ -1,0 +1,18 @@
+﻿<view class="container">
+  <loading wx:if="{{loading}}"></loading>
+  <block wx:elif="{{tea}}">
+    <image class="detail-img" src="{{tea.image || '/images/default-tea.png'}}" mode="aspectFill" />
+    <view class="detail-body">
+      <view class="detail-name">{{tea.name}}</view>
+      <view class="detail-desc">{{tea.description || '暂无描述'}}</view>
+      <view class="detail-meta">
+        <text wx:if="{{tea.sweetness}}" class="meta-item">🍬 {{tea.sweetness}}</text>
+        <text wx:if="{{tea.iceLevel}}" class="meta-item">🧊 {{tea.iceLevel}}</text>
+        <text wx:if="{{tea.price}}" class="meta-item price">¥{{tea.price}}</text>
+      </view>
+    </view>
+    <view class="detail-footer">
+      <button class="btn-primary" bindtap="onOrder">想喝这个！</button>
+    </view>
+  </block>
+</view>

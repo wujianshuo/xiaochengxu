@@ -1,0 +1,9 @@
+﻿<view class="order-card" bindtap="onTap">
+  <view class="order-hd">
+    <text class="order-no">#{{order.orderNo}}</text>
+    <status-tag status="{{order.status}}" />
+  </view>
+  <view class="order-title">{{order.title}}</view>
+  <view class="order-type">{{order.type}}</view>
+  <view class="order-time">{{order.createdAt}}</view>
+</view>

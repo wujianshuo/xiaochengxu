@@ -1,0 +1,13 @@
+﻿<view class="container">
+  <scroll-view class="tab-scroll" scroll-x>
+    <view class="tab-item {{currentTab===item.key?'active':''}}"
+          wx:for="{{tabs}}" wx:key="key"
+          bindtap="onTabTap" data-tab="{{item.key}}">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <order-card wx:for="{{orders}}" wx:key="id" order="{{item}}" />
+  <loading wx:if="{{loading}}"></loading>
+  <empty-state wx:if="{{!loading && orders.length === 0}}" text="暂无订单" showBtn bind:action="onRefresh"></empty-state>
+</view>

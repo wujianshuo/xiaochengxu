@@ -1,0 +1,19 @@
+﻿<view class="container">
+  <view class="msg-header" wx:if="{{unreadCount > 0}}">
+    <text>你有 {{unreadCount}} 条未读消息</text>
+  </view>
+
+  <view class="msg-item {{item.isRead?'':'unread'}}" wx:for="{{notifications}}" wx:key="id"
+        bindtap="onTapNotify" data-item="{{item}}">
+    <view class="msg-dot" wx:if="{{!item.isRead}}"></view>
+    <view class="msg-content">
+      <view class="msg-title">{{item.title}}</view>
+      <view class="msg-type">{{item.type}}</view>
+      <view class="msg-time">{{item.createdAt}}</view>
+    </view>
+    <text class="msg-arrow">›</text>
+  </view>
+
+  <loading wx:if="{{loading}}"></loading>
+  <empty-state wx:if="{{!loading && notifications.length === 0}}" text="暂无消息"></empty-state>
+</view>

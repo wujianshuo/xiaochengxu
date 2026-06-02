@@ -1,0 +1,29 @@
+﻿# Maven / Java
+target/
+*.class
+*.jar
+*.war
+.classpath
+.project
+.settings/
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# WeChat Mini Program
+lovefood-miniapp/project.private.config.json

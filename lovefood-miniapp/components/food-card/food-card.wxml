@@ -1,0 +1,12 @@
+﻿<view class="food-card" bindtap="onTap">
+  <image class="food-img" src="{{food.image || '/images/default-food.png'}}" mode="aspectFill" />
+  <view class="food-info">
+    <view class="food-name">{{food.name}}</view>
+    <view class="food-desc">{{food.description || '美味推荐'}}</view>
+    <view class="food-meta">
+      <text wx:if="{{food.calories}}">🔥 {{food.calories}}kcal</text>
+      <text wx:if="{{food.cookingTime}}">⏱️ {{food.cookingTime}}min</text>
+      <text wx:if="{{food.difficulty}}">{{food.difficulty==='EASY'?'😊':food.difficulty==='MEDIUM'?'😎':'🔥'}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+﻿<view class="container">
+  <scroll-view class="brand-scroll" scroll-x>
+    <view class="brand-item {{currentBrandId===item.id?'active':''}}"
+          wx:for="{{brands}}" wx:key="id"
+          bindtap="onBrandTap" data-id="{{item.id}}">
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索奶茶..." value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" />
+    </view>
+  </view>
+
+  <tea-card wx:for="{{teas}}" wx:key="id" tea="{{item}}" />
+  <loading wx:if="{{loading}}"></loading>
+  <empty-state wx:if="{{!loading && teas.length === 0}}" text="没有找到奶茶"></empty-state>
+  <view wx:if="{{noMore && teas.length > 0}}" class="no-more">— 没有更多了 —</view>
+</view>

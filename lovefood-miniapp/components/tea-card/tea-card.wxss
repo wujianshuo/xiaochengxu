@@ -1,0 +1,7 @@
+﻿.tea-card{display:flex;background:#fff;border-radius:16rpx;overflow:hidden;margin-bottom:20rpx;box-shadow:0 2rpx 12rpx rgba(255,107,129,0.08);}
+.tea-img{width:200rpx;height:200rpx;}
+.tea-info{flex:1;padding:20rpx;display:flex;flex-direction:column;justify-content:space-between;}
+.tea-name{font-size:30rpx;font-weight:600;color:#333;}
+.tea-desc{font-size:24rpx;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tea-meta{display:flex;gap:16rpx;font-size:22rpx;color:#999;}
+.tea-price{color:#FF6B81;font-weight:bold;}

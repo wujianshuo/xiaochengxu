@@ -1,0 +1,24 @@
+﻿<view class="container">
+  <!-- Categories -->
+  <scroll-view class="cat-scroll" scroll-x>
+    <view class="cat-item {{currentCategoryId===item.id?'active':''}}"
+          wx:for="{{categories}}" wx:key="id"
+          bindtap="onCategoryTap" data-id="{{item.id}}">
+      <text class="cat-icon">{{item.icon}}</text>
+      <text class="cat-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- Search -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索菜品..." value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" />
+    </view>
+  </view>
+
+  <food-card wx:for="{{foods}}" wx:key="id" food="{{item}}" />
+  <loading wx:if="{{loading}}"></loading>
+  <empty-state wx:if="{{!loading && foods.length === 0}}" text="没有找到菜品" showBtn bind:action="onRefresh"></empty-state>
+  <view wx:if="{{noMore && foods.length > 0}}" class="no-more">— 没有更多了 —</view>
+</view>

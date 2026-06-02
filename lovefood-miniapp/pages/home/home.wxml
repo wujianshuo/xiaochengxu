@@ -1,0 +1,47 @@
+﻿<view class="container">
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索想吃的美食...</text>
+    </view>
+  </view>
+
+  <loading wx:if="{{loading}}"></loading>
+
+  <block wx:else>
+    <view class="section">
+      <view class="section-title">美食分类</view>
+      <scroll-view class="category-scroll" scroll-x>
+        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-hd">
+        <text class="section-title">🔥 热门菜品</text>
+        <text class="section-more" bindtap="onMoreFood">更多 ›</text>
+      </view>
+      <food-card wx:for="{{hotFoods}}" wx:key="id" food="{{item}}" />
+      <empty-state wx:if="{{hotFoods.length === 0}}" text="暂无热门菜品"></empty-state>
+    </view>
+
+    <view class="section">
+      <view class="section-hd">
+        <text class="section-title">🧋 热门奶茶</text>
+        <text class="section-more" bindtap="onMoreTea">更多 ›</text>
+      </view>
+      <tea-card wx:for="{{hotTeas}}" wx:key="id" tea="{{item}}" />
+      <empty-state wx:if="{{hotTeas.length === 0}}" text="暂无热门奶茶"></empty-state>
+    </view>
+
+    <view class="section" wx:if="{{recentOrders.length > 0}}">
+      <view class="section-hd">
+        <text class="section-title">📋 最近订单</text>
+      </view>
+      <order-card wx:for="{{recentOrders}}" wx:key="id" order="{{item}}" bindtap="onOrderTap" data-id="{{item.id}}" />
+    </view>
+  </block>
+</view>

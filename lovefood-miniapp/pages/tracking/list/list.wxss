@@ -1,0 +1,3 @@
+﻿.tab-scroll{white-space:nowrap;padding:10rpx 0 20rpx;}
+.tab-item{display:inline-block;margin-right:16rpx;padding:12rpx 28rpx;border-radius:30rpx;background:#fff;font-size:26rpx;color:#666;}
+.tab-item.active{background:#FF6B81;color:#fff;}

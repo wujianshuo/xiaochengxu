@@ -1,0 +1,24 @@
+﻿<view class="container">
+  <loading wx:if="{{loading}}"></loading>
+  <block wx:elif="{{food}}">
+    <image class="detail-img" src="{{food.image || '/images/default-food.png'}}" mode="aspectFill" />
+    <view class="detail-body">
+      <view class="detail-name">{{food.name}}</view>
+      <view class="detail-desc">{{food.description || '暂无描述'}}</view>
+      <view class="detail-meta">
+        <text wx:if="{{food.calories}}" class="meta-item">🔥 {{food.calories}} kcal</text>
+        <text wx:if="{{food.cookingTime}}" class="meta-item">⏱️ {{food.cookingTime}} 分钟</text>
+        <text wx:if="{{food.difficulty}}" class="meta-item">
+          {{food.difficulty==='EASY'?'😊 简单':food.difficulty==='MEDIUM'?'😎 中等':'🔥 困难'}}
+        </text>
+      </view>
+      <view class="detail-section" wx:if="{{food.tips}}">
+        <view class="section-label">💡 小贴士</view>
+        <text>{{food.tips}}</text>
+      </view>
+    </view>
+    <view class="detail-footer">
+      <button class="btn-primary" bindtap="onOrder">想要这个！</button>
+    </view>
+  </block>
+</view>
