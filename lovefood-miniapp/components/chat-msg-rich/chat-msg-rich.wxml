@@ -1,0 +1,33 @@
+<view class="chat-msg {{message.role}}">
+  <image class="msg-avatar" src="/images/{{message.role === 'user' ? 'icon-user-avatar.png' : 'icon-ai-avatar.png'}}" mode="aspectFill" />
+  <view class="msg-body">
+    <view class="msg-bubble">{{message.content}}</view>
+    <view class="msg-cards" wx:if="{{message.cards && message.cards.length > 0}}">
+      <food-card
+        wx:for="{{message.cards}}" wx:key="id"
+        wx:if="{{item.type === 'food'}}"
+        food="{{item.data}}"
+        data-type="food" data-id="{{item.data.id}}"
+        bindtap="onCardTap"
+      />
+      <tea-card
+        wx:for="{{message.cards}}" wx:key="id"
+        wx:if="{{item.type === 'tea'}}"
+        tea="{{item.data}}"
+        data-type="tea" data-id="{{item.data.id}}"
+        bindtap="onCardTap"
+      />
+    </view>
+    <view class="msg-actions" wx:if="{{showActions && message.role === 'ai'}}">
+      <view class="msg-action" bindtap="onDislike">
+        <image class="action-icon" src="/images/icon-dislike.png" mode="aspectFit" />
+      </view>
+      <view class="msg-action" bindtap="onLike">
+        <image class="action-icon" src="/images/icon-like.png" mode="aspectFit" />
+      </view>
+      <view class="msg-action msg-action-wish" bindtap="onWishlist">
+        <image class="action-icon" src="/images/icon-wishlist.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+</view>

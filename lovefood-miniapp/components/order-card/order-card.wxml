@@ -1,9 +1,14 @@
 ﻿<view class="order-card" bindtap="onTap">
   <view class="order-hd">
-    <text class="order-no">#{{order.orderNo}}</text>
+    <view class="order-hd-left">
+      <image class="order-type-icon" src="{{typeIcon}}" mode="aspectFit"></image>
+      <text class="order-title">{{order.title}}</text>
+    </view>
     <status-tag status="{{order.status}}" />
   </view>
-  <view class="order-title">{{order.title}}</view>
-  <view class="order-type">{{order.type}}</view>
+  <view class="order-bd">
+    <text class="order-type">{{order.typeLabel || order.type}}</text>
+    <text class="order-no">#{{order.orderNo}}</text>
+  </view>
   <view class="order-time">{{order.createdAt}}</view>
 </view>

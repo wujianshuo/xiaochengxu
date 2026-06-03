@@ -5,3 +5,6 @@
 .tea-desc{font-size:24rpx;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .tea-meta{display:flex;gap:16rpx;font-size:22rpx;color:#999;}
 .tea-price{color:#FF6B81;font-weight:bold;}
+
+.card-meta-item{display:flex;align-items:center;}
+.card-meta-icon{width:24rpx;height:24rpx;margin-right:4rpx;flex-shrink:0;}

@@ -64,7 +64,9 @@
     "order-card": "/components/order-card/order-card",
     "status-tag": "/components/status-tag/status-tag",
     "empty-state": "/components/empty-state/empty-state",
-    "loading": "/components/loading/loading"
+    "loading": "/components/loading/loading",
+    "tag-cloud": "/components/tag-cloud/tag-cloud",
+    "chat-msg-rich": "/components/chat-msg-rich/chat-msg-rich"
   },
   "sitemapLocation": "sitemap.json"
 }

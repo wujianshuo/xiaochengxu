@@ -1,5 +1,5 @@
 <view class="splash-container">
-  <view class="splash-logo">🍽️</view>
+  <image class="splash-logo" src="/images/icon-dish.png" mode="aspectFit" />
   <view class="splash-title">LoveFood</view>
   <view class="splash-subtitle">恋爱点餐助手</view>
   <view class="splash-loading">

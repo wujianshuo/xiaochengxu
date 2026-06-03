@@ -1,4 +1,4 @@
-﻿<view class="container">
+<view class="container">
   <!-- Categories -->
   <scroll-view class="cat-scroll" scroll-x>
     <view class="cat-item {{currentCategoryId===item.id?'active':''}}"
@@ -12,7 +12,7 @@
   <!-- Search -->
   <view class="search-bar">
     <view class="search-input">
-      <text class="search-icon">🔍</text>
+      <image class="search-icon" src="/images/icon-search.png" mode="aspectFit"></image>
       <input placeholder="搜索菜品..." value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" />
     </view>
   </view>

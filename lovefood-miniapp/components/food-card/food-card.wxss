@@ -4,3 +4,6 @@
 .food-name{font-size:30rpx;font-weight:600;color:#333;}
 .food-desc{font-size:24rpx;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .food-meta{display:flex;gap:16rpx;font-size:22rpx;color:#999;}
+
+.card-meta-item { display: flex; align-items: center; }
+.card-meta-icon { width: 24rpx; height: 24rpx; margin-right: 4rpx; flex-shrink: 0; }

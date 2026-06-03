@@ -7,10 +7,7 @@
   background: linear-gradient(135deg, #FF6B81, #FF8E9E, #FFB8C6);
 }
 
-.splash-logo {
-  font-size: 120rpx;
-  margin-bottom: 40rpx;
-}
+.splash-logo{width:160rpx;height:160rpx;}
 
 .splash-title {
   font-size: 56rpx;

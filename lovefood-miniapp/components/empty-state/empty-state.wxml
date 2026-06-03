@@ -1,5 +1,6 @@
-ï»¿<view class="empty-wrap">
-  <view class="empty-icon">ðŸ“­</view>
+<view class="empty-state">
+  <image wx:if="{{image}}" class="empty-image" src="{{image}}" mode="aspectFit"></image>
+  <text wx:else class="empty-icon">??</text>
   <text class="empty-text">{{text}}</text>
-  <view class="empty-btn" wx:if="{{showBtn}}" bindtap="onTap">{{btnText}}</view>
+  <button wx:if="{{showBtn}}" class="empty-btn" bindtap="onAction">{{btnText || 'Ë¢ÐÂ'}}</button>
 </view>

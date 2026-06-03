@@ -1,6 +1,9 @@
-﻿.order-card{background:#fff;border-radius:16rpx;padding:24rpx;margin-bottom:20rpx;box-shadow:0 2rpx 12rpx rgba(255,107,129,0.08);}
-.order-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12rpx;}
-.order-no{font-size:22rpx;color:#999;}
-.order-title{font-size:30rpx;font-weight:600;color:#333;margin-bottom:8rpx;}
-.order-type{font-size:24rpx;color:#FF6B81;margin-bottom:8rpx;}
-.order-time{font-size:22rpx;color:#999;}
+﻿.order-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 12rpx rgba(255,107,129,0.08); }
+.order-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.order-hd-left { display: flex; align-items: center; flex: 1; }
+.order-type-icon { width: 40rpx; height: 40rpx; margin-right: 12rpx; flex-shrink: 0; }
+.order-title { font-size: 30rpx; font-weight: 600; color: #333; }
+.order-bd { display: flex; align-items: center; gap: 16rpx; margin-bottom: 8rpx; }
+.order-type { font-size: 24rpx; color: #FF6B81; }
+.order-no { font-size: 22rpx; color: #999; }
+.order-time { font-size: 22rpx; color: #999; }

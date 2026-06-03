@@ -1,10 +1,11 @@
-ï»¿Component({
+Component({
   properties: {
-    text: { type: String, value: 'æš‚æ— æ•°æ®' },
+    text: { type: String, value: 'ÔİÎŞÊı¾İ' },
+    image: { type: String, value: '' },
     showBtn: { type: Boolean, value: false },
-    btnText: { type: String, value: 'å»é€›é€›' }
+    btnText: { type: String, value: 'Ë¢ĞÂ' }
   },
   methods: {
-    onTap() { this.triggerEvent('action'); }
+    onAction: function() { this.triggerEvent('action'); }
   }
 });

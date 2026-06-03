@@ -6,9 +6,18 @@
       <view class="detail-name">{{tea.name}}</view>
       <view class="detail-desc">{{tea.description || '暂无描述'}}</view>
       <view class="detail-meta">
-        <text wx:if="{{tea.sweetness}}" class="meta-item">🍬 {{tea.sweetness}}</text>
-        <text wx:if="{{tea.iceLevel}}" class="meta-item">🧊 {{tea.iceLevel}}</text>
-        <text wx:if="{{tea.price}}" class="meta-item price">¥{{tea.price}}</text>
+        <view wx:if="{{tea.sweetness}}" class="meta-item">
+          <image class="meta-icon" src="/images/icon-cup.png" mode="aspectFit"></image>
+          <text>{{tea.sweetness}}</text>
+        </view>
+        <view wx:if="{{tea.iceLevel}}" class="meta-item">
+          <image class="meta-icon" src="/images/icon-time.png" mode="aspectFit"></image>
+          <text>{{tea.iceLevel}}</text>
+        </view>
+        <view wx:if="{{tea.price}}" class="meta-item price">
+          <image class="meta-icon" src="/images/icon-price.png" mode="aspectFit"></image>
+          <text>{{tea.price}}</text>
+        </view>
       </view>
     </view>
     <view class="detail-footer">

@@ -1,35 +1,92 @@
-const { get } = require('../../../utils/request.js');
+var request = require('../../../utils/request.js');
+var get = request.get;
+
+var ALL_STATUSES = ['PENDING', 'NOTIFIED', 'PROCESSING', 'FINISHED'];
+
+var TYPE_ICONS = {
+  FOOD:     '/images/icon-type-food.png',
+  MILK_TEA: '/images/icon-type-milktea.png',
+  SNACK:    '/images/icon-type-snack.png',
+  FRUIT:    '/images/icon-type-fruit.png',
+  GIFT:     '/images/icon-type-gift.png',
+  OTHER:    '/images/icon-type-other.png'
+};
+
+var STATUS_ICONS = {
+  PENDING:    '/images/icon-status-pending.png',
+  NOTIFIED:   '/images/icon-status-notified.png',
+  PROCESSING: '/images/icon-status-processing.png',
+  FINISHED:   '/images/icon-status-finished.png',
+  CANCELLED:  '/images/icon-status-cancelled.png',
+  TIMEOUT:    '/images/icon-status-timeout.png'
+};
+
+function formatTimeline(order) {
+  var currentStatus = order.status;
+  var isTerminal = currentStatus === 'CANCELLED' || currentStatus === 'TIMEOUT';
+  var statusLogs = order.statusLogs || [];
+  var logMap = {};
+  statusLogs.forEach(function(log) { logMap[log.status] = log; });
+
+  var statusList = isTerminal ? ALL_STATUSES.concat([currentStatus]) : ALL_STATUSES;
+  var timeline = [];
+
+  for (var i = 0; i < statusList.length; i++) {
+    var s = statusList[i];
+    var log = logMap[s];
+    var active = !!log;
+    var alreadyPassed = log ? (s !== currentStatus || isTerminal) : false;
+
+    timeline.push({
+      status: s,
+      icon: STATUS_ICONS[s] || '',
+      time: log ? log.createdAt.slice(11, 16) : null,
+      active: active,
+      passed: alreadyPassed
+    });
+  }
+
+  return {
+    typeIcon: TYPE_ICONS[order.type] || TYPE_ICONS.OTHER,
+    timeline: timeline
+  };
+}
 
 Page({
   data: {
     orders: [],
     currentTab: 'all',
     tabs: [
-      { key: 'all', label: 'È«²¿' },
-      { key: 'PENDING', label: '´ý´¦Àí' },
-      { key: 'PROCESSING', label: '´¦ÀíÖÐ' },
-      { key: 'FINISHED', label: 'ÒÑÍê³É' }
+      { key: 'all', label: 'å…¨éƒ¨' },
+      { key: 'PENDING', label: 'å¾…å¤„ç†' },
+      { key: 'PROCESSING', label: 'å¤„ç†ä¸­' },
+      { key: 'FINISHED', label: 'å·²å®Œæˆ' }
     ],
     current: 1,
     noMore: false,
     loading: false
   },
 
-  onShow() {
-    this.setData({ orders: [], current: 1, noMore: false }, () => this.loadOrders());
+  onShow: function() {
+    this.setData({ orders: [], current: 1, noMore: false });
+    this.loadOrders();
   },
 
-  async loadOrders() {
+  loadOrders: async function() {
     if (this.data.loading || this.data.noMore) return;
     this.setData({ loading: true });
     try {
-      const params = { current: this.data.current, size: 10 };
+      var params = { current: this.data.current, size: 10 };
       if (this.data.currentTab !== 'all') params.status = this.data.currentTab;
-      const data = await get('/api/orders', params);
-      const orders = this.data.current === 1 ? data.records : [...this.data.orders, ...data.records];
+      var data = await get('/api/orders', params);
+      var raw = this.data.current === 1 ? data.records : this.data.orders.concat(data.records);
+      var orders = raw.map(function(order) {
+        var fmt = formatTimeline(order);
+        return Object.assign({}, order, fmt);
+      });
       this.setData({
-        orders,
-        noMore: this.data.current >= data.pages,
+        orders: orders,
+        noMore: this.data.current >= data.pages || data.records.length < 10,
         loading: false
       });
     } catch (e) {
@@ -37,14 +94,26 @@ Page({
     }
   },
 
-  onTabTap(e) {
-    const tab = e.currentTarget.dataset.tab;
-    this.setData({ currentTab: tab, orders: [], current: 1, noMore: false }, () => this.loadOrders());
+  onTabTap: function(e) {
+    var tab = e.currentTarget.dataset.tab;
+    this.setData({ currentTab: tab, orders: [], current: 1, noMore: false });
+    this.loadOrders();
   },
 
-  onReachBottom() {
+  onReachBottom: function() {
     if (!this.data.noMore) {
-      this.setData({ current: this.data.current + 1 }, () => this.loadOrders());
+      this.setData({ current: this.data.current + 1 });
+      this.loadOrders();
     }
+  },
+
+  onOrderTap: function(e) {
+    var id = e.currentTarget.dataset.id;
+    wx.navigateTo({ url: '/pages/order/detail/detail?id=' + id });
+  },
+
+  onRefresh: function() {
+    this.setData({ orders: [], current: 1, noMore: false });
+    this.loadOrders();
   }
 });

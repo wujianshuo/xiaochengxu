@@ -1,24 +1,31 @@
-﻿<view class="container">
+<view class="container">
+  <tag-cloud
+    wx:if="{{messages.length === 0}}"
+    groups="{{tagGroups}}"
+    bind:tagtap="onTagTap"
+  />
+
   <view class="chat-list">
-    <view wx:for="{{messages}}" wx:key="index" class="chat-msg {{item.role}}">
-      <view class="msg-avatar">{{item.role==='user'?'👧':'🤖'}}</view>
-      <view class="msg-bubble">{{item.content}}</view>
-    </view>
+    <chat-msg-rich
+      wx:for="{{messages}}" wx:key="id"
+      message="{{item}}"
+      showActions="{{true}}"
+      bind:like="onMsgLike"
+      bind:dislike="onMsgDislike"
+      bind:wishlist="onMsgWishlist"
+    />
     <view wx:if="{{loading}}" class="chat-msg ai">
-      <view class="msg-avatar">🤖</view>
+      <image class="msg-avatar" src="/images/icon-ai-avatar.png" mode="aspectFill" />
       <view class="msg-bubble typing">思考中...</view>
     </view>
   </view>
 
-  <view class="quick-asks" wx:if="{{messages.length === 0}}">
-    <view class="quick-title">💡 可以这样问我：</view>
-    <view class="quick-item" wx:for="{{['推荐适合情侣的晚餐','有什么好喝的奶茶','周末约会吃什么好']}}" wx:key="*this"
-          bindtap="onQuickAsk" data-q="{{item}}">{{item}}</view>
-  </view>
-
   <view class="chat-input-bar">
-    <input class="chat-input" placeholder="输入想吃的..." value="{{inputText}}" bindinput="onInput"
-           confirm-type="send" bindconfirm="onSend" />
-    <button class="send-btn" bindtap="onSend" disabled="{{!inputText.trim() || loading}}">发送</button>
+    <view class="input-row">
+      <input class="chat-input" placeholder="输入想吃的..." value="{{inputText}}" bindinput="onInput"
+             confirm-type="send" bindconfirm="onSend" />
+      <image class="send-icon" src="/images/icon-send.png" mode="aspectFit"
+             bindtap="onSend" wx:if="{{inputText.trim() && !loading}}" />
+    </view>
   </view>
 </view>

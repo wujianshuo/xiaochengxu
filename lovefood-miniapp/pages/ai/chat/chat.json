@@ -1,1 +1,7 @@
-{"navigationBarTitleText":"AI 推荐"}
+{
+  "navigationBarTitleText": "AI 推荐",
+  "usingComponents": {
+    "tag-cloud": "/components/tag-cloud/tag-cloud",
+    "chat-msg-rich": "/components/chat-msg-rich/chat-msg-rich"
+  }
+}

@@ -1,4 +1,4 @@
-﻿<view class="container">
+<view class="container">
   <scroll-view class="tab-scroll" scroll-x>
     <view class="tab-item {{currentTab===item.key?'active':''}}"
           wx:for="{{tabs}}" wx:key="key"
@@ -7,7 +7,34 @@
     </view>
   </scroll-view>
 
-  <order-card wx:for="{{orders}}" wx:key="id" order="{{item}}" />
   <loading wx:if="{{loading}}"></loading>
-  <empty-state wx:if="{{!loading && orders.length === 0}}" text="暂无订单" showBtn bind:action="onRefresh"></empty-state>
+
+  <empty-state wx:if="{{!loading && orders.length === 0}}"
+    text="暂无订单"
+    image="/images/icon-empty-order.png"
+    showBtn
+    bind:action="onRefresh">
+  </empty-state>
+
+  <block wx:else>
+    <view class="timeline-card" wx:for="{{orders}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}">
+      <view class="tc-header">
+        <image class="tc-type-icon" src="{{item.typeIcon}}" mode="aspectFit"></image>
+        <view class="tc-title-wrap">
+          <text class="tc-title">{{item.title}}</text>
+          <text class="tc-no">#{{item.orderNo}}</text>
+        </view>
+        <status-tag status="{{item.status}}" />
+      </view>
+      <view class="tc-timeline">
+        <timeline-item
+          wx:for="{{item.timeline}}"
+          wx:for-item="node"
+          wx:key="status"
+          node="{{node}}"
+          isLast="{{index === item.timeline.length - 1}}"
+        />
+      </view>
+    </view>
+  </block>
 </view>

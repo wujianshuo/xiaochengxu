@@ -4,8 +4,11 @@
     <view class="tea-name">{{tea.name}}</view>
     <view class="tea-desc">{{tea.description || '甜蜜推荐'}}</view>
     <view class="tea-meta">
-      <text wx:if="{{tea.sweetness}}">🍬 {{tea.sweetness}}</text>
-      <text wx:if="{{tea.iceLevel}}">🧊 {{tea.iceLevel}}</text>
+      <view wx:if="{{tea.sweetness}}" class="card-meta-item">
+        <image class="card-meta-icon" src="/images/icon-cup.png" mode="aspectFit"></image>
+        <text>{{tea.sweetness}}</text>
+      </view>
+      <text wx:if="{{tea.iceLevel}}">冰量 {{tea.iceLevel}}</text>
       <text wx:if="{{tea.price}}" class="tea-price">¥{{tea.price}}</text>
     </view>
   </view>

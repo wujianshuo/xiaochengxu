@@ -38,3 +38,16 @@ page {
   padding: 18rpx 38rpx;
   font-size: 28rpx;
 }
+
+/* Global icon styles */
+.title-icon{width:36rpx;height:36rpx;margin-right:8rpx;vertical-align:middle;}
+.title-icon-small{width:28rpx;height:28rpx;margin-right:6rpx;vertical-align:middle;}
+.meta-icon{width:24rpx;height:24rpx;margin-right:4rpx;vertical-align:middle;}
+.inline-icon{width:32rpx;height:32rpx;vertical-align:middle;}
+.section-label-icon{width:28rpx;height:28rpx;margin-right:6rpx;vertical-align:middle;}
+.tl-icon{width:32rpx;height:32rpx;margin-right:8rpx;vertical-align:middle;}
+.ai-title-icon{width:36rpx;height:36rpx;margin-right:8rpx;vertical-align:middle;}
+.ai-bubble-icon{width:28rpx;height:28rpx;margin-right:6rpx;vertical-align:middle;}
+.action-done-icon{width:36rpx;height:36rpx;margin-right:8rpx;vertical-align:middle;}
+.btn-icon{width:32rpx;height:32rpx;margin-right:8rpx;vertical-align:middle;}
+.search-icon{width:32rpx;height:32rpx;margin-right:8rpx;flex-shrink:0;}

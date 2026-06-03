@@ -1,0 +1,13 @@
+﻿.timeline-node { display: flex; align-items: flex-start; min-height: 80rpx; }
+.node-line { display: flex; flex-direction: column; align-items: center; width: 48rpx; flex-shrink: 0; }
+.node-dot { width: 20rpx; height: 20rpx; border-radius: 50%; background: #E8E8E8; flex-shrink: 0; }
+.node-connector { width: 4rpx; flex: 1; min-height: 40rpx; background: #E8E8E8; }
+.node-body { display: flex; align-items: center; padding: 0 0 24rpx 16rpx; flex: 1; }
+.node-icon { width: 36rpx; height: 36rpx; margin-right: 16rpx; opacity: 0.5; }
+.timeline-node.active .node-icon { opacity: 1; }
+.timeline-node.active .node-dot { box-shadow: 0 0 0 8rpx rgba(255,107,129,0.15); }
+.timeline-node.active .node-label { color: #333; font-weight: 600; }
+.timeline-node.cancel .node-label { color: #FF4D4F; }
+.timeline-node.cancel .node-icon { opacity: 1; }
+.node-label { font-size: 28rpx; color: #999; }
+.node-time { font-size: 22rpx; color: #BBB; margin-top: 4rpx; }

@@ -1,5 +1,6 @@
-const { post } = require('../../../utils/request.js');
+ï»¿const { get, post } = require('../../../utils/request.js');
 const C = require('../../../utils/const.js');
+const V = require('../../../utils/wish-validator.js');
 
 Page({
   data: {
@@ -7,19 +8,62 @@ Page({
     currentType: 'FOOD',
     title: '',
     content: '',
-    image: '',
     remark: '',
-    submitting: false
+    showForm: false,
+    submitting: false,
+    loading: true,
+    wishList: [],
+    wishListTotal: 0,
+    wishPage: 1,
+    showSuccess: false
   },
 
   onLoad(options) {
+    this._loaded = false;
     if (options.type) this.setData({ currentType: options.type });
     if (options.title) this.setData({ title: decodeURIComponent(options.title) });
-    if (options.image) this.setData({ image: decodeURIComponent(options.image) });
+    this.loadWishList();
+  },
+
+  onShow() {
+    if (!this._loaded) {
+      this._loaded = true;
+      return;
+    }
+    this.loadWishList(true);
+  },
+
+  async loadWishList(reset) {
+    if (reset) {
+      this.setData({ wishPage: 1, wishList: [] });
+    }
+    try {
+      const res = await get('/api/orders', {
+        page: this.data.wishPage,
+        size: 10
+      });
+      const records = (res && res.records) || [];
+      this.setData({
+        wishList: reset ? records : [...this.data.wishList, ...records],
+        wishListTotal: (res && res.total) || 0,
+        loading: false
+      });
+    } catch (e) {
+      this.setData({ loading: false });
+    }
+  },
+
+  onBannerError() {
+    // Banner å›¾ç‰‡åŠ è½½å¤±è´¥æ—¶éšè—ï¼ŒCSS æ¸å˜å…œåº•
   },
 
   onTypeTap(e) {
     this.setData({ currentType: e.currentTarget.dataset.type });
+    wx.vibrateShort({ type: 'light' });
+  },
+
+  onToggleForm() {
+    this.setData({ showForm: V.getNextFormState(this.data.showForm) });
   },
 
   onTitleInput(e) {
@@ -35,25 +79,40 @@ Page({
   },
 
   async onSubmit() {
-    if (!this.data.title.trim()) {
-      wx.showToast({ title: 'ÇëÊäÈëÐÄÔ¸', icon: 'none' });
+    var result = V.validateTitle(this.data.title);
+    if (!result.valid) {
+      wx.showToast({ title: result.error, icon: 'none' });
       return;
     }
     this.setData({ submitting: true });
     try {
-      const order = await post('/api/orders', {
-        type: this.data.currentType,
+      var payload = V.buildOrderPayload({
+        currentType: this.data.currentType,
         title: this.data.title,
         content: this.data.content,
-        image: this.data.image,
         remark: this.data.remark
       });
-      wx.showToast({ title: 'ÐíÔ¸³É¹¦£¡', icon: 'success' });
-      setTimeout(() => {
-        wx.navigateTo({ url: '/pages/order/detail/detail?id=' + order.id });
-      }, 1500);
+      await post('/api/orders', payload);
+      this.setData({
+        showForm: false,
+        title: '',
+        content: '',
+        remark: '',
+        submitting: false,
+        showSuccess: true
+      });
+      this.loadWishList(true);
     } catch (e) {
       this.setData({ submitting: false });
     }
+  },
+
+  onDismissSuccess() {
+    this.setData({ showSuccess: false });
+  },
+
+  onLoadMore() {
+    this.setData({ wishPage: this.data.wishPage + 1 });
+    this.loadWishList();
   }
 });

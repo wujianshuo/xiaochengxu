@@ -1,4 +1,4 @@
-﻿<view class="container">
+<view class="container">
   <scroll-view class="brand-scroll" scroll-x>
     <view class="brand-item {{currentBrandId===item.id?'active':''}}"
           wx:for="{{brands}}" wx:key="id"
@@ -9,7 +9,7 @@
 
   <view class="search-bar">
     <view class="search-input">
-      <text class="search-icon">🔍</text>
+      <image class="search-icon" src="/images/icon-search.png" mode="aspectFit"></image>
       <input placeholder="搜索奶茶..." value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" />
     </view>
   </view>
@@ -19,3 +19,4 @@
   <empty-state wx:if="{{!loading && teas.length === 0}}" text="没有找到奶茶"></empty-state>
   <view wx:if="{{noMore && teas.length > 0}}" class="no-more">— 没有更多了 —</view>
 </view>
+

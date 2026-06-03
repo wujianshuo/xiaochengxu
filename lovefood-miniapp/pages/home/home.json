@@ -1,1 +1,4 @@
-{"navigationBarTitleText":"LoveFood"}
+{
+	"navigationBarTitleText":"下单下单",
+	"enablePullDownRefresh":true
+}

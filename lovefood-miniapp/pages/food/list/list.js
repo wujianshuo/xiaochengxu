@@ -1,4 +1,4 @@
-﻿const { get } = require('../../../utils/request.js');
+const { get } = require('../../../utils/request.js');
 
 Page({
   data: {
@@ -23,7 +23,7 @@ Page({
   async loadCategories() {
     try {
       const categories = await get('/api/foods/categories');
-      this.setData({ categories: [{ id: 0, name: '全部', icon: '🍽️' }, ...categories] });
+      this.setData({ categories: [{ id: 0, name: '全部', icon: '/images/icon-dish.png' }, ...categories] });
     } catch (e) {}
   },
 
@@ -69,3 +69,4 @@ Page({
     }
   }
 });
+

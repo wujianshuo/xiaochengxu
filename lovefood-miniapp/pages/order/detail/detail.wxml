@@ -1,4 +1,4 @@
-﻿<view class="container">
+<view class="container">
   <loading wx:if="{{loading}}"></loading>
   <block wx:elif="{{order}}">
     <!-- Status timeline -->
@@ -8,10 +8,22 @@
         <text class="status-no">#{{order.orderNo}}</text>
       </view>
       <view class="timeline">
-        <view class="tl-item {{order.status==='FINISHED'?'done':''}}">📝 心愿已提交</view>
-        <view class="tl-item {{order.status!=='PENDING'?'done':''}}">🔔 已通知男友</view>
-        <view class="tl-item {{order.status==='PROCESSING'||order.status==='FINISHED'?'done':''}}">👨‍🍳 处理中</view>
-        <view class="tl-item {{order.status==='FINISHED'?'done':''}}">✅ 已完成</view>
+        <view class="tl-item {{order.status==='FINISHED'?'done':''}}">
+          <image class="tl-icon" src="/images/icon-edit.png" mode="aspectFit"></image>
+          <text>心愿已提交</text>
+        </view>
+        <view class="tl-item {{order.status!=='PENDING'?'done':''}}">
+          <image class="tl-icon" src="/images/icon-bell.png" mode="aspectFit"></image>
+          <text>已通知男友</text>
+        </view>
+        <view class="tl-item {{order.status==='PROCESSING'||order.status==='FINISHED'?'done':''}}">
+          <image class="tl-icon" src="/images/icon-wish-meal.png" mode="aspectFit"></image>
+          <text>处理中</text>
+        </view>
+        <view class="tl-item {{order.status==='FINISHED'?'done':''}}">
+          <image class="tl-icon" src="/images/icon-check-circle.png" mode="aspectFit"></image>
+          <text>已完成</text>
+        </view>
       </view>
     </view>
 
@@ -25,7 +37,10 @@
 
     <!-- AI Result -->
     <view class="ai-panel" wx:if="{{aiResult && aiResult.success}}">
-      <view class="ai-title">🤖 AI 推荐方案</view>
+      <view class="ai-title">
+        <image class="ai-title-icon" src="/images/icon-ai-avatar.png" mode="aspectFit"></image>
+        <text>AI 推荐方案</text>
+      </view>
       <view class="ai-content">{{aiResult.suggestions}}</view>
     </view>
 
@@ -35,13 +50,16 @@
         <button class="btn-primary" bindtap="onUpdateStatus" data-status="PROCESSING">开始处理</button>
       </block>
       <block wx:elif="{{order.status==='PROCESSING'}}">
-        <button class="btn-primary" bindtap="onUpdateStatus" data-status="FINISHED">完成心愿 ✅</button>
+        <button class="btn-primary" bindtap="onUpdateStatus" data-status="FINISHED">
+          <image class="btn-icon" src="/images/icon-check-circle.png" mode="aspectFit"></image>
+          <text>完成心愿</text>
+        </button>
       </block>
       <block wx:elif="{{order.status==='PENDING'}}">
         <text class="action-hint">等待 AI 分析中...</text>
       </block>
       <block wx:elif="{{order.status==='FINISHED'}}">
-        <text class="action-done">🎉 心愿已完成！</text>
+        <view class="action-done"><image class="action-done-icon" src="/images/icon-star.png" mode="aspectFit"></image><text>心愿已完成！</text></view>
       </block>
     </view>
   </block>

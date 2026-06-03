@@ -2,11 +2,28 @@
 
 Page({
   data: {
-    userInfo: null
+    userInfo: null,
+    orderStats: {
+      pending: 0,
+      processing: 0,
+      completed: 0
+    }
   },
 
   onShow() {
-    this.setData({ userInfo: app.globalData.userInfo });
+    const userInfo = app.globalData.userInfo;
+    this.setData({ userInfo });
+    this.loadOrderStats();
+  },
+
+  loadOrderStats() {
+    this.setData({
+      orderStats: { pending: 0, processing: 0, completed: 0 }
+    });
+  },
+
+  onEditProfile() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
   },
 
   onFoodList() {
@@ -17,12 +34,40 @@ Page({
     wx.navigateTo({ url: '/pages/milktea/list/list' });
   },
 
-  onOrderList() {
-    wx.navigateTo({ url: '/pages/tracking/list/list' });
+  onOrderList(e) {
+    const status = e && e.currentTarget && e.currentTarget.dataset.status;
+    const url = status
+      ? '/pages/tracking/list/list?status=' + status
+      : '/pages/tracking/list/list';
+    wx.navigateTo({ url });
+  },
+
+  onFavorites() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
   },
 
   onMessages() {
     wx.navigateTo({ url: '/pages/messages/index/index' });
+  },
+
+  onAddress() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
+  },
+
+  onPartner() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
+  },
+
+  onAchievements() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
+  },
+
+  onPreferences() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
+  },
+
+  onFeedback() {
+    wx.showToast({ title: '功能开发中', icon: 'none' });
   },
 
   onLogout() {

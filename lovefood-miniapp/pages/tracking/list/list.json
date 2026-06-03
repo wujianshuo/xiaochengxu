@@ -1,1 +1,10 @@
-{"navigationBarTitleText":"订单进度"}
+{
+  "navigationBarTitleText": "订单进度",
+  "usingComponents": {
+    "order-card": "/components/order-card/order-card",
+    "status-tag": "/components/status-tag/status-tag",
+    "empty-state": "/components/empty-state/empty-state",
+    "loading": "/components/loading/loading",
+    "timeline-item": "./timeline-item/timeline-item"
+  }
+}
