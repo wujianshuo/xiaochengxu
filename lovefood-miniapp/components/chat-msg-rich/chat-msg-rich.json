@@ -1,7 +1,0 @@
-{
-  "component": true,
-  "usingComponents": {
-    "food-card": "/components/food-card/food-card",
-    "tea-card": "/components/tea-card/tea-card"
-  }
-}

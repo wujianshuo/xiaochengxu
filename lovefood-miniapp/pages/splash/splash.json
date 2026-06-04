@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "loading": "/components/loading/loading"
-  },
-  "navigationStyle": "custom"
-}

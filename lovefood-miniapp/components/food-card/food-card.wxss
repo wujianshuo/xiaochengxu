@@ -1,9 +1,0 @@
-﻿.food-card{display:flex;background:#fff;border-radius:16rpx;overflow:hidden;margin-bottom:20rpx;box-shadow:0 2rpx 12rpx rgba(255,107,129,0.08);}
-.food-img{width:200rpx;height:200rpx;}
-.food-info{flex:1;padding:20rpx;display:flex;flex-direction:column;justify-content:space-between;}
-.food-name{font-size:30rpx;font-weight:600;color:#333;}
-.food-desc{font-size:24rpx;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.food-meta{display:flex;gap:16rpx;font-size:22rpx;color:#999;}
-
-.card-meta-item { display: flex; align-items: center; }
-.card-meta-icon { width: 24rpx; height: 24rpx; margin-right: 4rpx; flex-shrink: 0; }

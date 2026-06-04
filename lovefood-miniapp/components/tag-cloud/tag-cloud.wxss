@@ -1,9 +1,0 @@
-.tag-cloud{padding:20rpx 24rpx;background:#fff;border-radius:16rpx;margin:16rpx 20rpx;}
-.tag-group{margin-bottom:16rpx;}
-.tag-group:last-child{margin-bottom:0;}
-.tag-group-title{font-size:24rpx;color:#999;margin-bottom:12rpx;display:block;}
-.tag-group-items{display:flex;flex-wrap:wrap;gap:12rpx;}
-.tag-bubble{display:flex;align-items:center;padding:10rpx 20rpx;background:#FFF0F3;border-radius:28rpx;font-size:26rpx;color:#FF6B81;gap:6rpx;}
-.tag-bubble.tag-lg{font-size:30rpx;padding:12rpx 24rpx;background:#FFE0E6;}
-.tag-bubble.tag-xl{font-size:34rpx;padding:14rpx 28rpx;background:#FFD0D8;font-weight:bold;}
-.tag-icon{width:28rpx;height:28rpx;}

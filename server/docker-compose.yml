@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: love_mql
+    environment:
+      MYSQL_ROOT_PASSWORD: 957823
+      MYSQL_DATABASE: love_sql
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+volumes:
+  mysql_data:
