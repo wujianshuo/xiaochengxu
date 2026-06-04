@@ -1,40 +1,29 @@
-<view class="container">
-  <scroll-view class="tab-scroll" scroll-x>
-    <view class="tab-item {{currentTab===item.key?'active':''}}"
-          wx:for="{{tabs}}" wx:key="key"
-          bindtap="onTabTap" data-tab="{{item.key}}">
-      {{item.label}}
+<view class="tracking-container">
+  <!-- 顶部状态概览 -->
+  <view class="status-card">
+    <view class="order-no">订单号：FD20260604128</view>
+    <view class="status-main">
+      <image class="status-icon" src="/images/cooking.gif" mode="aspectFit"></image>
+      <text class="status-text">大厨正在为您疯狂颠勺中...</text>
     </view>
-  </scroll-view>
+  </view>
 
-  <loading wx:if="{{loading}}"></loading>
-
-  <empty-state wx:if="{{!loading && orders.length === 0}}"
-    text="暂无订单"
-    image="/images/icon-empty-order.png"
-    showBtn
-    bind:action="onRefresh">
-  </empty-state>
-
-  <block wx:else>
-    <view class="timeline-card" wx:for="{{orders}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}">
-      <view class="tc-header">
-        <image class="tc-type-icon" src="{{item.typeIcon}}" mode="aspectFit"></image>
-        <view class="tc-title-wrap">
-          <text class="tc-title">{{item.title}}</text>
-          <text class="tc-no">#{{item.orderNo}}</text>
-        </view>
-        <status-tag status="{{item.status}}" />
-      </view>
-      <view class="tc-timeline">
-        <timeline-item
-          wx:for="{{item.timeline}}"
-          wx:for-item="node"
-          wx:key="status"
-          node="{{node}}"
-          isLast="{{index === item.timeline.length - 1}}"
-        />
+  <!-- 进度时间轴 -->
+  <view class="timeline">
+    <view class="time-node {{index <= currentStep ? 'completed' : ''}} {{index === currentStep ? 'active' : ''}}" 
+          wx:for="{{steps}}" wx:key="index">
+      <view class="node-icon"></view>
+      <view class="node-content">
+        <text class="node-title">{{item.title}}</text>
+        <text class="node-time" wx:if="{{item.time}}">{{item.time}}</text>
+        <text class="node-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
       </view>
     </view>
-  </block>
+  </view>
+
+  <!-- 催单与打分操作 -->
+  <view class="action-bar">
+    <button class="btn-urge" bindtap="urgeOrder" wx:if="{{currentStep < 3}}">🔔 催一下大厨</button>
+    <button class="btn-score" bindtap="scoreOrder" wx:if="{{currentStep === 3}}">⭐ 用餐评价打分</button>
+  </view>
 </view>

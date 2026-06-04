@@ -1,1 +1,6 @@
-{"navigationBarTitleText":"菜品列表"}
+{
+  "navigationBarTitleText": "大厨菜单",
+  "navigationBarBackgroundColor": "#fff",
+  "navigationBarTextStyle": "black",
+  "disableScroll": true
+}

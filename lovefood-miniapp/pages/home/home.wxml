@@ -1,114 +1,37 @@
-﻿<view class="container">
-  <!-- 搜索栏始终显示 -->
-  <view class="search-bar">
-    <view class="search-input" bindtap="onSearchTap">
-      <image class="search-icon" src="/images/icon-search.png" mode="aspectFit"></image>
-      <text class="search-placeholder">搜索想吃的美食...</text>
+<view class="container">
+  <!-- 顶部渐变背景 & 问候 -->
+  <view class="header-bg"></view>
+  <view class="greeting">
+    <text class="greeting-title">早安，{{coupleInfo.girlName}} 💖</text>
+    <text class="greeting-subtitle">今天是你们相爱的第 {{coupleInfo.daysTogether}} 天</text>
+  </view>
+
+  <!-- 恋爱纪念日大卡片 (玻璃态质感) -->
+  <view class="anniversary-card">
+    <view class="heart-pulse">❤️</view>
+    <view class="card-content">
+      <text class="card-title">Love Diary</text>
+      <text class="card-desc">距离下一个纪念日还有 22 天</text>
     </view>
   </view>
 
-  <!-- 骨架屏 -->
-  <view class="skeleton" wx:if="{{loading}}">
-    <view class="sk-couple">
-      <view class="sk-avatar"></view>
-      <view class="sk-heart"></view>
-      <view class="sk-avatar"></view>
+  <!-- 快捷功能九宫格 -->
+  <view class="section-title">专属服务通道</view>
+  <view class="action-grid">
+    <view class="action-item" wx:for="{{quickActions}}" wx:key="id" data-path="{{item.path}}" bindtap="navigateTo">
+      <view class="action-icon">{{item.icon}}</view>
+      <text class="action-name">{{item.name}}</text>
     </view>
-    <view class="sk-grid">
-      <view class="sk-quick"></view>
-      <view class="sk-quick"></view>
-      <view class="sk-quick"></view>
-      <view class="sk-quick"></view>
-    </view>
-    <view class="sk-row sk-row-short"></view>
-    <view class="sk-row"></view>
-    <view class="sk-row"></view>
   </view>
 
-  <!-- 错误状态 -->
-  <view class="error-state" wx:elif="{{loadError}}">
-    <image class="error-img" src="/images/illust-empty-wish.png" mode="aspectFit"></image>
-    <text class="error-text">网络开小差了</text>
-    <view class="error-btn" bindtap="onRetry">重试</view>
-  </view>
-
-  <!-- 正常内容 -->
-  <block wx:else>
-    <!-- 情侣状态卡片 -->
-    <view class="couple-card">
-      <view class="couple-card-inner">
-        <image class="couple-avatar" src="{{coupleInfo.boyAvatar || '/images/icon-boy-avatar.png'}}" mode="aspectFill"></image>
-        <view class="couple-center">
-          <image class="couple-heart" src="/images/icon-heart.png" mode="aspectFit"></image>
-          <text class="couple-stats">已实现 {{coupleInfo.wishCount}} 个心愿 · 在一起 {{coupleInfo.daysTogether}} 天</text>
-        </view>
-        <image class="couple-avatar" src="{{coupleInfo.girlAvatar || '/images/icon-girl-avatar.png'}}" mode="aspectFill"></image>
+  <!-- 虚拟冰箱贴模块 -->
+  <view class="section-title">冰箱贴留言板</view>
+  <scroll-view class="magnet-scroll" scroll-x="true">
+    <view class="magnet-list">
+      <view class="magnet-item" wx:for="{{magnets}}" wx:key="id" style="background-color: {{item.color}};">
+        <view class="magnet-pin">📍</view>
+        <text class="magnet-text">{{item.content}}</text>
       </view>
     </view>
-
-    <!-- 快捷心愿入口 -->
-    <view class="quick-section">
-      <view class="quick-grid">
-        <view class="quick-item" wx:for="{{quickEntries}}" wx:key="type" bindtap="onQuickEntry" data-type="{{item.type}}">
-          <image class="quick-icon" src="{{item.icon}}" mode="aspectFit"></image>
-          <text class="quick-label">{{item.name}}</text>
-          <image class="quick-arrow" src="/images/icon-arrow-right.png" mode="aspectFit"></image>
-        </view>
-      </view>
-    </view>
-
-    <!-- AI 推荐 -->
-    <view class="section ai-section" wx:if="{{aiRecommendations.length > 0}}">
-      <view class="ai-header">
-        <image class="ai-avatar" src="/images/icon-ai-avatar.png" mode="aspectFill"></image>
-        <view class="ai-bubble">
-          <image class="ai-bubble-icon" src="/images/icon-emoji-sparkle.png" mode="aspectFit"></image>
-          <text class="ai-bubble-text">今天为你推荐...</text>
-        </view>
-      </view>
-      <food-card wx:for="{{aiRecommendations}}" wx:key="id" food="{{item}}" />
-      <view class="ai-chat-entry" bindtap="onAIChat">
-        <text class="ai-chat-text">和 AI 聊聊</text>
-        <image class="ai-chat-arrow" src="/images/icon-arrow-right.png" mode="aspectFit"></image>
-      </view>
-    </view>
-
-    <!-- 最近动态 -->
-    <view class="section activity-section" wx:if="{{recentActivities.length > 0}}">
-      <view class="section-hd">
-        <image class="title-icon" src="/images/icon-history.png" mode="aspectFit"></image>
-        <text class="section-title">最近动态</text>
-      </view>
-      <view class="activity-list">
-        <view class="activity-item" wx:for="{{recentActivities}}" wx:key="id" bindtap="onActivityTap" data-id="{{item.orderId}}">
-          <image class="activity-dot" src="{{item.type === 'COMPLETED' ? '/images/icon-dot-green.png' : (item.type === 'IN_PROGRESS' ? '/images/icon-dot-orange.png' : '/images/icon-dot-gray.png')}}" mode="aspectFit"></image>
-          <view class="activity-content">
-            <text class="activity-text">{{item.text}}</text>
-            <text class="activity-time">{{item.time}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <!-- 空状态引导 -->
-    <view class="section empty-guide" wx:if="{{aiRecommendations.length === 0 && recentActivities.length === 0}}">
-      <image class="empty-img" src="/images/illust-empty-wish.png" mode="aspectFit"></image>
-      <text class="empty-text">还没有心愿，去许个愿吧～</text>
-      <view class="empty-btn" bindtap="onGoWish">去许愿</view>
-    </view>
-
-    <!-- 兜底：热门 -->
-    <view class="section fallback-section" wx:if="{{hotFoods.length > 0 || hotTeas.length > 0}}">
-      <view class="section-hd" wx:if="{{hotFoods.length > 0}}">
-        <image class="title-icon" src="/images/icon-dish.png" mode="aspectFit"></image>
-        <text class="section-title">热门美食</text>
-      </view>
-      <food-card wx:for="{{hotFoods}}" wx:key="id" food="{{item}}" />
-      <view class="section-hd" wx:if="{{hotTeas.length > 0}}" style="margin-top:30rpx;">
-        <image class="title-icon" src="/images/icon-cup.png" mode="aspectFit"></image>
-        <text class="section-title">热门奶茶</text>
-      </view>
-      <tea-card wx:for="{{hotTeas}}" wx:key="id" tea="{{item}}" />
-    </view>
-  </block>
+  </scroll-view>
 </view>

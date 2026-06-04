@@ -1,4 +1,7 @@
 {
-	"navigationBarTitleText":"下单下单",
-	"enablePullDownRefresh":true
+  "usingComponents": {},
+  "navigationBarTitleText": "LoveFood 专属宇宙",
+  "navigationBarBackgroundColor": "#ff9a9e",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#fdfbfb"
 }

@@ -1,24 +1,32 @@
-<view class="container">
-  <!-- Categories -->
-  <scroll-view class="cat-scroll" scroll-x>
-    <view class="cat-item {{currentCategoryId===item.id?'active':''}}"
-          wx:for="{{categories}}" wx:key="id"
-          bindtap="onCategoryTap" data-id="{{item.id}}">
-      <text class="cat-icon">{{item.icon}}</text>
-      <text class="cat-name">{{item.name}}</text>
+<view class="menu-container">
+  <!-- 左侧分类导航 -->
+  <scroll-view class="category-list" scroll-y="true">
+    <view class="category-item {{activeCategoryId === item.id ? 'active' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="switchCategory">
+      {{item.name}}
     </view>
   </scroll-view>
 
-  <!-- Search -->
-  <view class="search-bar">
-    <view class="search-input">
-      <image class="search-icon" src="/images/icon-search.png" mode="aspectFit"></image>
-      <input placeholder="搜索菜品..." value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" />
+  <!-- 右侧菜品列表 -->
+  <scroll-view class="food-list" scroll-y="true" scroll-into-view="category-{{activeCategoryId}}" scroll-with-animation="true">
+    <view class="food-category-section" wx:for="{{categories}}" wx:key="id" id="category-{{item.id}}">
+      <view class="section-title">{{item.name}}</view>
+      
+      <view class="food-item" wx:for="{{item.foods}}" wx:key="id" wx:for-item="food">
+        <image class="food-img" src="{{food.image || '/images/default-food.png'}}" mode="aspectFill"></image>
+        <view class="food-info">
+          <text class="food-name">{{food.name}}</text>
+          <text class="food-desc">{{food.description}}</text>
+          <view class="food-bottom">
+            <view class="hot-badge" wx:if="{{food.hotScore > 80}}">🔥 招牌</view>
+            <view class="order-btn" data-food="{{food}}" bindtap="placeOrder">点这道菜</view>
+          </view>
+        </view>
+      </view>
+      
     </view>
-  </view>
-
-  <food-card wx:for="{{foods}}" wx:key="id" food="{{item}}" />
-  <loading wx:if="{{loading}}"></loading>
-  <empty-state wx:if="{{!loading && foods.length === 0}}" text="没有找到菜品" showBtn bind:action="onRefresh"></empty-state>
-  <view wx:if="{{noMore && foods.length > 0}}" class="no-more">— 没有更多了 —</view>
+  </scroll-view>
 </view>

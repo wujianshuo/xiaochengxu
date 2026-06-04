@@ -85,6 +85,18 @@ public class OrderService extends ServiceImpl<WishOrderMapper, WishOrder> {
         return page(page, wrapper).getRecords();
     }
 
+    /**
+     * 获取已完成的订单列表（用于统计心愿数）
+     */
+    public List<WishOrder> getFinishedOrders(Long userId) {
+        LambdaQueryWrapper<WishOrder> wrapper = new LambdaQueryWrapper<>();
+        if (userId != null) {
+            wrapper.eq(WishOrder::getUserId, userId);
+        }
+        wrapper.eq(WishOrder::getStatus, OrderStatus.FINISHED.name());
+        return list(wrapper);
+    }
+
     @Transactional
     public WishOrder updateStatus(Long orderId, String newStatus) {
         WishOrder order = getById(orderId);

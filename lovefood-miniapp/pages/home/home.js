@@ -1,74 +1,29 @@
-﻿const { get } = require('../../utils/request.js');
-
+// pages/home/home.js
 Page({
   data: {
-    coupleInfo: { wishCount: 0, daysTogether: 0 },
-    quickEntries: [
-      { name: '想吃饭', icon: '/images/icon-wish-meal.png', type: 'meal' },
-      { name: '想喝奶茶', icon: '/images/icon-wish-tea.png', type: 'milktea' },
-      { name: '想吃零食', icon: '/images/icon-wish-snack.png', type: 'snack' },
-      { name: '想要礼物', icon: '/images/icon-wish-gift.png', type: 'gift' }
+    coupleInfo: {
+      boyName: "大厨",
+      girlName: "吃货",
+      daysTogether: 128
+    },
+    quickActions: [
+      { id: 1, name: '点正餐', icon: '🍲', path: '/pages/food/list/list' },
+      { id: 2, name: '点奶茶', icon: '🧋', path: '/pages/milktea/list/list' },
+      { id: 3, name: '冰箱贴', icon: '📝', path: '/pages/promax/magnet/magnet' },
+      { id: 4, name: '时光邮局', icon: '✉️', path: '/pages/promax/capsule/capsule' }
     ],
-    aiRecommendations: [],
-    recentActivities: [],
-    hotFoods: [],
-    hotTeas: [],
-    loading: true,
-    loadError: false
+    magnets: [
+      { id: 1, content: "今晚早点回来，记得买草莓！🍓", color: "#ffeaa7" },
+      { id: 2, content: "老公辛苦啦，晚饭想吃糖醋排骨~", color: "#fab1a0" }
+    ]
   },
 
-  onShow() {
-    this.loadHomeData();
+  onLoad() {
+    // 可以在这里调用后端 API 获取情侣信息
   },
 
-  onPullDownRefresh() {
-    this.loadHomeData().then(() => {
-      wx.stopPullDownRefresh();
-    });
-  },
-
-  async loadHomeData() {
-    this.setData({ loading: true, loadError: false });
-    try {
-      const data = await get('/api/home');
-      this.setData({
-        coupleInfo: data.coupleInfo || { wishCount: 0, daysTogether: 0 },
-        quickEntries: data.quickEntries || this.data.quickEntries,
-        aiRecommendations: data.aiRecommendations || [],
-        recentActivities: data.recentActivities || [],
-        hotFoods: data.hotFoods || [],
-        hotTeas: data.hotTeas || [],
-        loading: false,
-        loadError: false
-      });
-    } catch (e) {
-      this.setData({ loading: false, loadError: true });
-    }
-  },
-
-  onRetry() {
-    this.loadHomeData();
-  },
-
-  onSearchTap() {
-    wx.navigateTo({ url: '/pages/food/list/list' });
-  },
-
-  onQuickEntry(e) {
-    const type = e.currentTarget.dataset.type;
-    wx.navigateTo({ url: '/pages/wish/create/create?type=' + type });
-  },
-
-  onAIChat() {
-    wx.navigateTo({ url: '/pages/ai/chat/chat' });
-  },
-
-  onGoWish() {
-    wx.navigateTo({ url: '/pages/wish/create/create' });
-  },
-
-  onActivityTap(e) {
-    const id = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: '/pages/order/detail/detail?id=' + id });
+  navigateTo(e) {
+    const path = e.currentTarget.dataset.path;
+    wx.navigateTo({ url: path });
   }
-});
+})

@@ -1,72 +1,45 @@
-const { get } = require('../../../utils/request.js');
-
 Page({
   data: {
-    foods: [],
-    categories: [],
-    currentCategoryId: 0,
-    keyword: '',
-    current: 1,
-    total: 0,
-    loading: false,
-    noMore: false
+    activeCategoryId: 1,
+    categories: [
+      {
+        id: 1,
+        name: '招牌硬菜',
+        foods: [
+          { id: 101, name: '糖醋小排', description: '酸甜可口，你的最爱', hotScore: 99 },
+          { id: 102, name: '油焖大虾', description: '新鲜活虾，秘制酱汁', hotScore: 85 }
+        ]
+      },
+      {
+        id: 2,
+        name: '清淡解腻',
+        foods: [
+          { id: 201, name: '清炒时蔬', description: '补充每日维生素', hotScore: 60 }
+        ]
+      }
+    ]
   },
 
-  onLoad(options) {
-    if (options.categoryId) {
-      this.setData({ currentCategoryId: Number(options.categoryId) });
-    }
-    this.loadCategories();
-    this.loadFoods();
+  onLoad() {
+    // 实际项目中在这里调用 FoodService 获取真实分类和菜品
   },
 
-  async loadCategories() {
-    try {
-      const categories = await get('/api/foods/categories');
-      this.setData({ categories: [{ id: 0, name: '全部', icon: '/images/icon-dish.png' }, ...categories] });
-    } catch (e) {}
-  },
-
-  async loadFoods() {
-    if (this.data.loading || this.data.noMore) return;
-    this.setData({ loading: true });
-    try {
-      const params = { current: this.data.current, size: 10 };
-      if (this.data.currentCategoryId > 0) params.categoryId = this.data.currentCategoryId;
-      if (this.data.keyword) params.keyword = this.data.keyword;
-
-      const data = await get('/api/foods', params);
-      const foods = this.data.current === 1 ? data.records : [...this.data.foods, ...data.records];
-      this.setData({
-        foods,
-        total: data.total,
-        noMore: this.data.current >= data.pages,
-        loading: false
-      });
-    } catch (e) {
-      this.setData({ loading: false });
-    }
-  },
-
-  onCategoryTap(e) {
+  switchCategory(e) {
     const id = e.currentTarget.dataset.id;
-    this.setData({ currentCategoryId: id, foods: [], current: 1, noMore: false }, () => {
-      this.loadFoods();
+    this.setData({ activeCategoryId: id });
+  },
+
+  placeOrder(e) {
+    const food = e.currentTarget.dataset.food;
+    wx.showModal({
+      title: '发起点单',
+      content: `确定要向大厨点一份【${food.name}】吗？`,
+      success(res) {
+        if (res.confirm) {
+          wx.showToast({ title: '已呼叫大厨！', icon: 'success' });
+          // 调用 FoodOrderController.createOrder 接口
+        }
+      }
     });
-  },
-
-  onSearch(e) {
-    this.setData({ keyword: e.detail.value, foods: [], current: 1, noMore: false });
-  },
-
-  onSearchConfirm() {
-    this.loadFoods();
-  },
-
-  onReachBottom() {
-    if (!this.data.noMore) {
-      this.setData({ current: this.data.current + 1 }, () => this.loadFoods());
-    }
   }
-});
-
+})
